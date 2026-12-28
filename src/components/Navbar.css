@@ -1,0 +1,263 @@
+/* ==========================================================
+   Quiet-Luxury Centered Editorial Navbar (No Logo / No Pill)
+   Pure tracked typography, flanking hairlines & silk underline
+   ========================================================== */
+.lux-nav-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 4vw, 56px) 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+  transition:
+    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+.lux-nav-header--scrolled {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  background: rgba(244, 235, 223, 0.72);
+  border-bottom-color: rgba(118, 86, 56, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+
+.lux-nav-header--open {
+  background: rgba(248, 241, 232, 0.96);
+  border-bottom-color: rgba(28, 19, 16, 0.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  pointer-events: auto;
+}
+
+.lux-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3.2vw, 46px);
+  pointer-events: auto;
+}
+
+/* Delicate flanking hairlines framing the centered navigation like fine engraving */
+.lux-nav__rule {
+  display: block;
+  width: clamp(26px, 5vw, 76px);
+  height: 1px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.lux-nav__rule--left {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(28, 19, 16, 0.24) 100%
+  );
+}
+
+.lux-nav__rule--right {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 19, 16, 0.24) 0%,
+    transparent 100%
+  );
+}
+
+.lux-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(26px, 3.6vw, 54px);
+}
+
+.lux-nav__item {
+  display: flex;
+}
+
+.lux-nav__link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0 9px;
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(28, 19, 16, 0.56);
+  white-space: nowrap;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-nav__label {
+  /* Visually centers tracked uppercase glyphs (removes trailing letter-spacing optical drift) */
+  padding-left: 0.28em;
+}
+
+.lux-nav__link:hover {
+  color: var(--text-primary);
+}
+
+.lux-nav__link--active {
+  color: var(--text-primary);
+}
+
+/* Hairline hover reveal for inactive links */
+.lux-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(28, 19, 16, 0.28);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.lux-nav__link--active::after {
+  opacity: 0;
+}
+
+/* Gliding couture hairline underline for active item */
+.lux-nav__active-line {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-bronze) 22%,
+    var(--accent-magenta) 50%,
+    var(--accent-bronze) 78%,
+    transparent 100%
+  );
+}
+
+/* Keyboard focus accessibility */
+.lux-nav__link:focus-visible,
+.lux-nav__menu-btn:focus-visible,
+.lux-mobile-panel__link:focus-visible {
+  outline: 1px solid var(--accent-magenta);
+  outline-offset: 5px;
+}
+
+/* Mobile controls */
+.lux-nav__mobile {
+  display: none;
+}
+
+.lux-nav__menu-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 2px 6px 0.3em;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.lux-mobile-panel {
+  width: 100%;
+  padding: 26px 0 32px;
+  margin-top: 14px;
+  border-top: 1px solid rgba(28, 19, 16, 0.08);
+  pointer-events: auto;
+}
+
+.lux-mobile-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lux-mobile-panel__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 14px;
+  text-decoration: none;
+  color: rgba(28, 19, 16, 0.6);
+  transition: color 0.28s ease;
+}
+
+.lux-mobile-panel__link:hover,
+.lux-mobile-panel__link--active {
+  color: var(--text-primary);
+}
+
+.lux-mobile-panel__index {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.lux-mobile-panel__word {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lux-mobile-panel__link--active .lux-mobile-panel__word {
+  font-style: italic;
+  background: linear-gradient(
+    108deg,
+    var(--accent-rose-deep) 0%,
+    var(--accent-magenta) 50%,
+    var(--accent-violet) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+/* Breakpoints */
+@media (max-width: 720px) {
+  .lux-nav__desktop {
+    display: none;
+  }
+
+  .lux-nav__mobile {
+    display: inline-flex;
+  }
+
+  .lux-mobile-panel {
+    display: block;
+  }
+
+  .lux-nav__rule {
+    width: 48px;
+  }
+}

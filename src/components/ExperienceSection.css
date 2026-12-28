@@ -1,0 +1,528 @@
+/* ==========================================================
+   Luxury Editorial Work Experience Timeline
+   Scroll-drawn illuminated bronze spine, opposing alternating
+   frosted-vellum cards & bidirectional return-scroll motion.
+   ========================================================== */
+.exp {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 42%, #fcf8f1 0%, #f3eadc 56%, #ebe0cf 100%);
+  padding: clamp(92px, 11svh, 148px) clamp(20px, 4.5vw, 68px);
+  isolation: isolate;
+}
+
+.exp__edge-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform-origin: center;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 68, 20, 0.34) 24%,
+    rgba(118, 86, 56, 0.42) 50%,
+    rgba(138, 68, 20, 0.34) 76%,
+    transparent 100%
+  );
+}
+
+.exp__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.exp__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(115px);
+}
+
+.exp__glow--left {
+  left: -10%;
+  top: 20%;
+  width: clamp(320px, 42vw, 620px);
+  height: clamp(320px, 42vw, 620px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 214, 0.72) 0%,
+    rgba(196, 152, 100, 0.14) 50%,
+    transparent 76%
+  );
+}
+
+.exp__glow--right {
+  right: -8%;
+  bottom: 16%;
+  width: clamp(300px, 40vw, 600px);
+  height: clamp(300px, 40vw, 600px);
+  background: radial-gradient(
+    circle,
+    rgba(176, 98, 126, 0.085) 0%,
+    rgba(154, 114, 78, 0.12) 48%,
+    transparent 76%
+  );
+}
+
+.exp__watermark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(32px, 4.8svh, 64px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 14vw, 14.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: rgba(138, 98, 60, 0.082);
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform;
+}
+
+.exp__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.exp__inner {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+}
+
+.exp__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.exp__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #6b4e38;
+}
+
+.exp__eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 68, 20, 0.65), transparent);
+}
+
+.exp__headline {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.24em;
+  line-height: 1.04;
+}
+
+.exp__title-main {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.4vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #16100c;
+  will-change: transform, opacity;
+}
+
+.exp__title-accent {
+  display: inline-block;
+  font-family: 'Playfair Display', var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 4.9vw, 4.55rem);
+  letter-spacing: -0.025em;
+  background: linear-gradient(108deg, #5e2a0c 0%, #8a4414 55%, #b16526 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.12em;
+  will-change: transform, opacity;
+}
+
+.exp__subtitle {
+  margin: 14px 0 0;
+  max-width: 560px;
+  font-size: clamp(0.92rem, 1.08vw, 1.02rem);
+  line-height: 1.66;
+  color: #4f3d30;
+}
+
+.exp__rule {
+  display: block;
+  width: min(160px, 34vw);
+  height: 1px;
+  margin: 22px 0 clamp(48px, 6.5svh, 76px);
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 68, 20, 0.65) 50%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+
+/* ==========================================================
+   Alternating Scroll-Illuminated Spine Timeline
+   ========================================================== */
+.exp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5.5svh, 64px);
+  padding: 12px 0;
+}
+
+.exp-timeline__spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+  background: rgba(118, 86, 56, 0.18);
+}
+
+.exp-timeline__spine-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  background: linear-gradient(
+    180deg,
+    #5e2a0c 0%,
+    #b16526 52%,
+    #d69c5d 100%
+  );
+  box-shadow: 0 0 12px rgba(177, 101, 38, 0.45);
+}
+
+.exp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+}
+
+.exp-item--left .exp-card {
+  grid-column: 1;
+}
+
+.exp-item--right .exp-card {
+  grid-column: 3;
+}
+
+.exp-item__node {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f8f2e8;
+  border: 1px solid rgba(138, 68, 20, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px rgba(246, 238, 226, 0.7), 0 0 18px rgba(177, 101, 38, 0.35);
+}
+
+.exp-item__node-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d69c5d, #5e2a0c);
+}
+
+.exp-item__connector {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(138, 68, 20, 0.42), rgba(138, 68, 20, 0.14));
+  pointer-events: none;
+}
+
+.exp-item--left .exp-item__connector {
+  right: 50%;
+  margin-right: 12px;
+  transform: scaleX(-1);
+}
+
+.exp-item--right .exp-item__connector {
+  left: 50%;
+  margin-left: 12px;
+}
+
+/* Sculpted frosted-vellum experience card */
+.exp-card {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(26px, 3vw, 36px);
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 247, 0.88) 0%,
+    rgba(242, 232, 217, 0.58) 100%
+  );
+  border: 1px solid rgba(118, 86, 56, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 24px 52px -30px rgba(42, 24, 14, 0.3);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.exp-card:hover {
+  border-color: rgba(138, 68, 20, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 30px 60px -28px rgba(56, 28, 12, 0.36);
+}
+
+.exp-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(218, 164, 102, 0.18) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.32s ease;
+}
+
+.exp-card:hover .exp-card__sheen {
+  opacity: 1;
+}
+
+.exp-card__head,
+.exp-card__role,
+.exp-card__company-row,
+.exp-card__summary,
+.exp-card__points,
+.exp-card__stack {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exp-card__index {
+  font-family: 'Playfair Display', var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 0.9;
+  background: linear-gradient(108deg, #5e2a0c 0%, #8a4414 55%, #b16526 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+.exp-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(28, 19, 16, 0.055);
+  border: 1px solid rgba(118, 86, 56, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b3d25;
+}
+
+.exp-card__role {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 1.9vw, 1.68rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  color: #16100c;
+}
+
+.exp-card__company-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.exp-card__company {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #7c3f14;
+}
+
+.exp-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #78604c;
+}
+
+.exp-card__summary {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: #3f2f24;
+}
+
+.exp-card__points {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(118, 86, 56, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-card__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #36271d;
+}
+
+.exp-card__diamond {
+  width: 5px;
+  height: 5px;
+  margin-top: 8px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #b16526, #5e2a0c);
+  flex-shrink: 0;
+}
+
+.exp-card__stack {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.exp-card__stack li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.78);
+  border: 1px solid rgba(118, 86, 56, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3d2a1e;
+}
+
+.exp-card__bottom-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #5e2a0c 0%, #b16526 54%, #d69c5d 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-card:hover .exp-card__bottom-rule {
+  transform: scaleX(1);
+}
+
+/* ==========================================================
+   Responsive collapse to sleek left-spine timeline
+   ========================================================== */
+@media (max-width: 900px) {
+  .exp-timeline__spine {
+    left: 14px;
+    transform: none;
+  }
+
+  .exp-item {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .exp-item__node {
+    grid-column: 1;
+    margin-top: 28px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .exp-item--left .exp-card,
+  .exp-item--right .exp-card {
+    grid-column: 2;
+  }
+
+  .exp-item__connector {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .exp {
+    padding: 72px 16px;
+  }
+
+  .exp-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,66 @@
+:root {
+  /* Luxury cashmere beige, travertine sand & espresso ink palette */
+  --bg-ivory: #fcf8f2;
+  --bg-beige: #efe5d8;
+  --bg-sand: #dfd0bc;
+  --text-primary: #1c1310;
+  --text-secondary: #5a493e;
+  --text-muted: #867264;
+  --stroke-hairline: rgba(28, 19, 16, 0.1);
+  --stroke-strong: rgba(28, 19, 16, 0.18);
+
+  /* Dual rim-light hues warmed into couture lacquer tones for beige */
+  --accent-magenta: #9e1f5e;
+  --accent-rose-deep: #6e123b;
+  --accent-violet: #5e288a;
+  --accent-bronze: #9a724e;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background: var(--bg-beige);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-beige);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: rgba(158, 31, 94, 0.18);
+  color: #1c1310;
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+}

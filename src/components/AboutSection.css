@@ -1,0 +1,679 @@
+/* ==========================================================
+   Luxury Editorial About Me Section
+   Warm champagne-cream cyclorama, cognac-bronze italic serif,
+   frosted tech pills, 3-column stats glass card & pop-out portrait.
+   ========================================================== */
+.about {
+  position: relative;
+  width: 100%;
+  min-height: clamp(680px, 100svh, 920px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Seamless vertical sweep directly from Hero's lower edge (#ece1d2) */
+  background:
+    radial-gradient(ellipse 68% 72% at 32% 48%, #fbf6ee 0%, #f3eadc 56%, #ece1d1 100%);
+  padding: clamp(42px, 5.5svh, 68px) clamp(24px, 5vw, 76px) 0;
+  isolation: isolate;
+}
+
+/* ==========================================================
+   Ambient watermark, subtle glows, dot matrix & paper grain
+   ========================================================== */
+.about__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.about__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.about__glow--center {
+  left: 36%;
+  top: 6%;
+  width: clamp(320px, 46vw, 680px);
+  height: clamp(320px, 46vw, 680px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 240, 0.9) 0%,
+    rgba(232, 206, 170, 0.24) 50%,
+    transparent 76%
+  );
+}
+
+.about__glow--warm {
+  right: 8%;
+  bottom: 10%;
+  width: clamp(280px, 38vw, 560px);
+  height: clamp(280px, 38vw, 560px);
+  background: radial-gradient(
+    circle,
+    rgba(196, 152, 100, 0.16) 0%,
+    rgba(148, 92, 48, 0.06) 52%,
+    transparent 76%
+  );
+}
+
+.about__watermark {
+  position: absolute;
+  left: clamp(24px, 6vw, 92px);
+  right: auto;
+  top: clamp(68px, 9.5svh, 112px);
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 11vw, 10.6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(142, 108, 72, 0.14);
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform;
+}
+
+.about__dots {
+  position: absolute;
+  top: clamp(44px, 6.2svh, 76px);
+  right: clamp(26px, 4.2vw, 60px);
+  display: grid;
+  grid-template-columns: repeat(5, 4px);
+  gap: 10px;
+}
+
+.about__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(122, 86, 52, 0.56);
+}
+
+.about__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ==========================================================
+   Main 2-column layout
+   ========================================================== */
+.about__container {
+  position: relative;
+  z-index: 2;
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+/* ==========================================================
+   Left column: Editorial content, chips, stats & CTAs
+   ========================================================== */
+.about__left {
+  padding-bottom: clamp(46px, 6.2svh, 76px);
+  position: relative;
+  z-index: 5;
+}
+
+.about__headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.about__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.about__headline-top {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.75vw, 4.55rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #16100c;
+}
+
+.about__headline-accent {
+  display: block;
+  font-family: 'Playfair Display', var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.9rem, 5.4vw, 5.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  background: linear-gradient(108deg, #5e2a0c 0%, #8a4414 55%, #b16526 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.14em;
+}
+
+.about__bio {
+  margin: 22px 0 0;
+  max-width: 525px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.66;
+  color: #2f221b;
+}
+
+/* Tech stack glass pills */
+.about__pills {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 245, 0.78) 0%,
+    rgba(244, 234, 220, 0.56) 100%
+  );
+  border: 1px solid rgba(118, 86, 56, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 20px -14px rgba(42, 24, 14, 0.24);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #241812;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about__pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(138, 68, 20, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 12px 26px -14px rgba(68, 36, 16, 0.3);
+}
+
+.about__tech-icon--mono {
+  color: #231712;
+  flex-shrink: 0;
+}
+
+/* 3-column frosted stats glass card */
+.about__stats {
+  margin-top: 22px;
+  max-width: 552px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 10px;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 245, 0.64) 0%,
+    rgba(241, 230, 214, 0.44) 100%
+  );
+  border: 1px solid rgba(118, 86, 56, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 20px 44px -26px rgba(42, 24, 14, 0.26);
+}
+
+.about__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4px 12px;
+}
+
+.about__stat + .about__stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 8%;
+  width: 1px;
+  background: rgba(94, 66, 40, 0.24);
+}
+
+.about__stat-icon {
+  color: #1f140f;
+  margin-bottom: 10px;
+  display: inline-flex;
+}
+
+.about__stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.25vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #16100c;
+  font-variant-numeric: tabular-nums;
+}
+
+.about__stat-label {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #3f2f24;
+  white-space: nowrap;
+}
+
+/* Primary espresso CTA & Watch Intro circle button */
+.about__actions {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.about__btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #321b0f 0%, #1c0f08 100%);
+  border: 1px solid #1c0f08;
+  color: #faf4ec;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 204, 0.22),
+    0 18px 36px -14px rgba(34, 18, 8, 0.48);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.about__btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 224, 186, 0.22) 48%,
+    rgba(198, 128, 66, 0.24) 64%,
+    transparent 82%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__btn-primary:hover::before {
+  transform: translateX(110%);
+}
+
+.about__btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 204, 0.32),
+    0 22px 44px -14px rgba(56, 26, 10, 0.56);
+}
+
+.about__btn-arrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__btn-primary:hover .about__btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+.about__btn-primary:focus-visible {
+  outline: 2px solid #8a4414;
+  outline-offset: 4px;
+}
+
+/* ==========================================================
+   Right column: Pop-out portrait + champagne card + badge
+   ========================================================== */
+.about__right {
+  position: relative;
+  width: 100%;
+  min-height: clamp(500px, 76svh, 710px);
+  margin-bottom: clamp(26px, 4svh, 46px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Offset architectural bronze hairline frame */
+.about__frame-outline {
+  position: absolute;
+  right: clamp(8px, 2.5vw, 34px);
+  bottom: 0;
+  width: min(84%, 460px);
+  height: 77%;
+  border-radius: 42px 42px 0 0;
+  border: 1.2px solid rgba(118, 80, 42, 0.42);
+  border-bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+/* Solid golden-champagne rounded backing card */
+.about__frame-card {
+  position: absolute;
+  right: clamp(32px, 4.6vw, 66px);
+  bottom: 0;
+  width: min(82%, 446px);
+  height: 72%;
+  border-radius: 38px 38px 0 0;
+  background: linear-gradient(
+    180deg,
+    #d7be9b 0%,
+    #e5d1b4 48%,
+    #efe3d0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.68),
+    0 24px 60px -30px rgba(72, 46, 22, 0.28);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
+/* Transparent portrait rising above the rounded card */
+.about__portrait-wrap {
+  position: relative;
+  z-index: 4;
+  width: clamp(320px, 42vw, 600px);
+  height: clamp(490px, 78svh, 720px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.about__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  /* Subtle warm studio color grade to harmonize cleanly with champagne beige */
+  filter: contrast(1.04) saturate(0.82) sepia(0.14) brightness(1.02)
+    drop-shadow(0 26px 48px rgba(46, 28, 16, 0.14));
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.62) 91%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.62) 91%,
+    transparent 100%
+  );
+}
+
+/* Floating "Open to Work" frosted pill */
+.about__badge {
+  position: absolute;
+  right: clamp(-6px, 0.5vw, 12px);
+  top: 40%;
+  z-index: 6;
+}
+
+.about__badge-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 247, 0.88) 0%,
+    rgba(244, 236, 224, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 36px -16px rgba(46, 28, 16, 0.28);
+  animation: badgeFloat 4.8s ease-in-out infinite;
+}
+
+.about__badge-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 10px rgba(22, 163, 74, 0.55);
+  flex-shrink: 0;
+}
+
+.about__badge-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+  animation: badgePulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.about__badge-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #1c1310;
+  white-space: nowrap;
+}
+
+/* Soft bottom cream mist blending jacket seamlessly into floor */
+.about__bottom-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 19%;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(241, 232, 219, 0.66) 44%,
+    #efe5d8 78%,
+    #efe5d8 100%
+  );
+}
+
+/* ==========================================================
+   Keyframes
+   ========================================================== */
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes badgePulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================
+   Responsive layouts
+   ========================================================== */
+@media (max-width: 1080px) {
+  .about__container {
+    grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.98fr);
+    gap: 28px;
+  }
+
+  .about__stat-label {
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 900px) {
+  .about {
+    min-height: auto;
+    padding: 96px 22px 0;
+  }
+
+  .about__watermark {
+    left: 4%;
+    top: 26px;
+    font-size: clamp(3.4rem, 15vw, 6.2rem);
+  }
+
+  .about__dots {
+    display: none;
+  }
+
+  .about__container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about__left {
+    padding-bottom: 0;
+  }
+
+  .about__right {
+    min-height: 440px;
+    max-width: 480px;
+    width: 100%;
+    margin-inline: auto;
+    margin-bottom: 0;
+  }
+
+  .about__portrait-wrap {
+    width: min(94vw, 440px);
+    height: 440px;
+  }
+
+  .about__frame-outline {
+    right: 8px;
+    width: 82%;
+    height: 74%;
+  }
+
+  .about__frame-card {
+    right: 26px;
+    width: 80%;
+    height: 70%;
+  }
+
+  .about__badge {
+    right: 0;
+    top: 34%;
+  }
+
+  .about__badge-inner {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__headline-top {
+    font-size: clamp(2.2rem, 10vw, 2.9rem);
+  }
+
+  .about__headline-accent {
+    font-size: clamp(2.5rem, 11.4vw, 3.35rem);
+  }
+
+  .about__stats {
+    padding: 16px 6px;
+  }
+
+  .about__stat {
+    padding: 4px 6px;
+  }
+
+  .about__stat-value {
+    font-size: 1.38rem;
+  }
+
+  .about__stat-label {
+    font-size: 0.68rem;
+  }
+
+  .about__actions {
+    gap: 14px;
+  }
+
+  .about__btn-primary {
+    padding: 13px 24px;
+    font-size: 0.86rem;
+  }
+
+  .about__right {
+    min-height: 380px;
+  }
+
+  .about__portrait-wrap {
+    height: 380px;
+  }
+
+  .about__badge {
+    top: 28%;
+  }
+
+  .about__badge-inner {
+    padding: 8px 12px;
+  }
+
+  .about__badge-text {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__badge-inner,
+  .about__badge-dot::after {
+    animation: none;
+  }
+}

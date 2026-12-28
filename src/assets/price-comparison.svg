@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" fill="none">
+  <defs>
+    <!-- Soft architectural studio shadows with generous clip bounds -->
+    <filter id="pcShadowLeft" x="-22%" y="-22%" width="144%" height="154%">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#1e120a" flood-opacity="0.16" />
+    </filter>
+    <filter id="pcShadowRight" x="-24%" y="-22%" width="148%" height="154%">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#120804" flood-opacity="0.28" />
+    </filter>
+    <filter id="pcShadowCenter" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#160b05" flood-opacity="0.28" />
+    </filter>
+
+    <!-- Luxury material gradients -->
+    <linearGradient id="pcIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="65%" stop-color="#f7efe4" />
+      <stop offset="100%" stop-color="#ecdecd" />
+    </linearGradient>
+
+    <linearGradient id="pcEspresso" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#331e13" />
+      <stop offset="55%" stop-color="#1d110a" />
+      <stop offset="100%" stop-color="#120905" />
+    </linearGradient>
+
+    <linearGradient id="pcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e2be" />
+      <stop offset="50%" stop-color="#cf9450" />
+      <stop offset="100%" stop-color="#8b4f1f" />
+    </linearGradient>
+
+    <linearGradient id="pcMutedBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bea082" />
+      <stop offset="100%" stop-color="#8f6b49" />
+    </linearGradient>
+
+    <linearGradient id="pcEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5cc281" />
+      <stop offset="100%" stop-color="#227042" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle symmetric horizontal connector behind medallion -->
+  <line x1="298" y1="210" x2="382" y2="210" stroke="url(#pcGold)" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8" />
+
+  <!-- =========================================================
+       LEFT CARD: STORE A (x=46..302, w=256, y=68..352, h=284)
+       Strictly upright 0deg for razor-sharp alignment
+       ========================================================= -->
+  <g transform="translate(46, 68)" filter="url(#pcShadowLeft)">
+    <rect
+      x="0"
+      y="0"
+      width="256"
+      height="284"
+      rx="24"
+      fill="url(#pcIvory)"
+      stroke="#b79169"
+      stroke-opacity="0.34"
+      stroke-width="1.25"
+    />
+    <!-- Top glass rim highlight -->
+    <line x1="28" y1="1.2" x2="228" y2="1.2" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.4" stroke-linecap="round" />
+
+    <!-- Aligned header row -->
+    <circle cx="34" cy="34" r="5" fill="#9a6b3e" />
+    <text
+      x="48"
+      y="38.5"
+      font-family="Space Grotesk, Inter, system-ui, sans-serif"
+      font-size="12.5"
+      font-weight="600"
+      letter-spacing="1.6"
+      fill="#6b4e35"
+    >STORE A</text>
+    <rect x="164" y="21" width="64" height="24" rx="12" fill="#ede0cf" />
+    <text
+      x="196"
+      y="36.8"
+      text-anchor="middle"
+      font-family="JetBrains Mono, ui-monospace, monospace"
+      font-size="9.5"
+      font-weight="500"
+      letter-spacing="0.8"
+      fill="#7d5c3f"
+    >+14%</text>
+
+    <!-- Symmetrical product showcase well -->
+    <rect x="28" y="62" width="200" height="104" rx="16" fill="#eee2d2" />
+    <!-- Matching minimalist shopping bag centered at (128, 114) -->
+    <g transform="translate(98, 82)">
+      <path
+        d="M 18 22 V 14 C 18 6.8 23.4 1.5 30 1.5 C 36.6 1.5 42 6.8 42 14 V 22"
+        stroke="#4f3726"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 8 22 H 52 L 56 60 C 56.3 62.5 54.3 64.5 51.8 64.5 H 8.2 C 5.7 64.5 3.7 62.5 4 60 L 8 22 Z"
+        fill="#faf5ee"
+        stroke="#4f3726"
+        stroke-width="2.1"
+        stroke-linejoin="round"
+      />
+      <line x1="19" y1="40" x2="41" y2="40" stroke="#a67c52" stroke-width="2" stroke-linecap="round" />
+      <line x1="23" y1="49" x2="37" y2="49" stroke="#cbb092" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Shared exact price baseline (global y = 290 -> local y = 222) -->
+    <text
+      x="28"
+      y="214"
+      font-family="Space Grotesk, Inter, system-ui, sans-serif"
+      font-size="34"
+      font-weight="700"
+      letter-spacing="-1"
+      fill="#2e1f16"
+    >₹2,199</text>
+
+    <!-- Relative price bar -->
+    <rect x="28" y="232" width="200" height="7" rx="3.5" fill="#e1d1bd" />
+    <rect x="28" y="232" width="176" height="7" rx="3.5" fill="url(#pcMutedBar)" />
+
+    <text
+      x="28"
+      y="260"
+      font-family="JetBrains Mono, ui-monospace, monospace"
+      font-size="9.5"
+      letter-spacing="1.2"
+      fill="#8b6b4f"
+    >STANDARD LISTING</text>
+  </g>
+
+  <!-- =========================================================
+       RIGHT CARD: STORE B — BEST DEAL (x=378..634, w=256, y=56..364, h=308)
+       Symmetrically elevated 12px above & below Store A
+       ========================================================= -->
+  <g transform="translate(378, 56)" filter="url(#pcShadowRight)">
+    <rect
+      x="0"
+      y="0"
+      width="256"
+      height="308"
+      rx="26"
+      fill="url(#pcEspresso)"
+      stroke="url(#pcGold)"
+      stroke-opacity="0.72"
+      stroke-width="1.4"
+    />
+    <!-- Subtle inner lacquer shine -->
+    <line x1="30" y1="1.4" x2="226" y2="1.4" stroke="#fff2dc" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+    <ellipse cx="76" cy="54" rx="96" ry="56" fill="#d99f62" opacity="0.1" />
+
+    <!-- Aligned header row -->
+    <circle cx="34" cy="40" r="5" fill="#e6bc86" />
+    <text
+      x="48"
+      y="44.5"
+      font-family="Space Grotesk, Inter, system-ui, sans-serif"
+      font-size="12.5"
+      font-weight="600"
+      letter-spacing="1.6"
+      fill="#e8cca5"
+    >STORE B</text>
+
+    <!-- Best deal metallic gold capsule -->
+    <rect x="136" y="26" width="92" height="27" rx="13.5" fill="url(#pcGold)" />
+    <circle cx="151" cy="39.5" r="8" fill="url(#pcEmerald)" />
+    <path
+      d="M 147.5 39.7 L 150 42.2 L 154.5 37.3"
+      stroke="#ffffff"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text
+      x="165"
+      y="43.5"
+      font-family="Space Grotesk, Inter, system-ui, sans-serif"
+      font-size="9.5"
+      font-weight="700"
+      letter-spacing="0.9"
+      fill="#1b1009"
+    >BEST</text>
+
+    <!-- Symmetrical product showcase well (exact same product silhouette!) -->
+    <rect x="28" y="74" width="200" height="104" rx="16" fill="#25160e" stroke="#e4be8e" stroke-opacity="0.16" />
+    <g transform="translate(98, 94)">
+      <path
+        d="M 18 22 V 14 C 18 6.8 23.4 1.5 30 1.5 C 36.6 1.5 42 6.8 42 14 V 22"
+        stroke="#e8c493"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 8 22 H 52 L 56 60 C 56.3 62.5 54.3 64.5 51.8 64.5 H 8.2 C 5.7 64.5 3.7 62.5 4 60 L 8 22 Z"
+        fill="#311e14"
+        stroke="#e8c493"
+        stroke-width="2.1"
+        stroke-linejoin="round"
+      />
+      <line x1="19" y1="40" x2="41" y2="40" stroke="#e8c493" stroke-width="2" stroke-linecap="round" />
+      <line x1="23" y1="49" x2="37" y2="49" stroke="#a67c52" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Shared exact price baseline (global y = 290 -> local y = 226) -->
+    <text
+      x="28"
+      y="226"
+      font-family="Space Grotesk, Inter, system-ui, sans-serif"
+      font-size="36"
+      font-weight="700"
+      letter-spacing="-1.1"
+      fill="#fdf5ea"
+    >₹1,899</text>
+
+    <!-- Lower glowing gold bar -->
+    <rect x="28" y="244" width="200" height="7" rx="3.5" fill="rgba(255, 240, 220, 0.14)" />
+    <rect x="28" y="244" width="118" height="7" rx="3.5" fill="url(#pcGold)" />
+
+    <text
+      x="28"
+      y="276"
+      font-family="JetBrains Mono, ui-monospace, monospace"
+      font-size="10"
+      font-weight="500"
+      letter-spacing="1.2"
+      fill="#7dd99c"
+    >LOWEST · SAVE ₹300</text>
+  </g>
+
+  <!-- =========================================================
+       CENTER DEAD-CENTER SWAP MEDALLION (cx=340, cy=210)
+       ========================================================= -->
+  <g transform="translate(340, 210)" filter="url(#pcShadowCenter)">
+    <circle cx="0" cy="0" r="28" fill="url(#pcGold)" />
+    <circle cx="0" cy="0" r="23.5" fill="#1c110b" stroke="#f7e3c2" stroke-opacity="0.45" stroke-width="1" />
+    <path
+      d="M -10 -5 H 10 L 5 -10 M 10 5 H -10 L -5 10"
+      stroke="#f7e1bc"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
